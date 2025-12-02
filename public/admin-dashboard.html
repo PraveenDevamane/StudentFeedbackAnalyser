@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Student Feedback Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🎛️ Admin Dashboard</h1>
+            <p>Database Management & CRUD Operations</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <ul class="nav-links">
+            <li><a href="admin-dashboard.html">Dashboard</a></li>
+            <li><a href="admin-feedback.html">Manage Feedback</a></li>
+            <li><a href="admin-analytics.html">Analytics</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="card">
+            <h2>Welcome, <span id="adminUsername">Admin</span>!</h2>
+            <p>SQL-powered database management system</p>
+        </div>
+
+        <div id="statsContainer" class="stats-grid">
+            <!-- Stats will be loaded here -->
+        </div>
+
+        <div class="card">
+            <h2>🛠️ Quick Actions</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                <div style="background: var(--bg-color); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">💬</div>
+                    <h3>Manage Feedback</h3>
+                    <p style="color: var(--text-secondary); margin: 1rem 0;">View, Edit, Delete feedback records</p>
+                    <a href="admin-feedback.html" class="btn btn-primary">Open</a>
+                </div>
+                
+                <div style="background: var(--bg-color); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">📊</div>
+                    <h3>Analytics</h3>
+                    <p style="color: var(--text-secondary); margin: 1rem 0;">View sentiment analytics & charts</p>
+                    <a href="admin-analytics.html" class="btn btn-primary">Open</a>
+                </div>
+                
+                <div style="background: var(--bg-color); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">📐</div>
+                    <h3>ER Diagram</h3>
+                    <p style="color: var(--text-secondary); margin: 1rem 0;">View database structure</p>
+                    <a href="er-diagram.html" class="btn btn-secondary">Open</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📋 Recent Feedback</h2>
+            <div id="recentFeedback">
+                <div style="text-align: center; padding: 2rem;">
+                    <div class="loading"></div>
+                    <p>Loading data...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p><strong>Student Feedback Sentiment Analyzer</strong></p>
+        <p>Admin Dashboard - SQL Database Management</p>
+    </footer>
+
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

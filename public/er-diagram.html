@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ER Diagram - Database Schema</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .er-diagram {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            overflow-x: auto;
+        }
+        
+        .entity {
+            border: 3px solid #2563eb;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem;
+            background: white;
+            min-width: 250px;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .entity-header {
+            background: #2563eb;
+            color: white;
+            padding: 0.75rem;
+            margin: -1rem -1rem 1rem -1rem;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .attribute {
+            padding: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+        
+        .attribute:last-child {
+            border-bottom: none;
+        }
+        
+        .pk {
+            color: #dc2626;
+            font-weight: bold;
+        }
+        
+        .fk {
+            color: #059669;
+            font-weight: bold;
+        }
+        
+        .relationship {
+            text-align: center;
+            padding: 1rem;
+            margin: 1rem 0;
+            background: #f3f4f6;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #374151;
+        }
+        
+        .diagram-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .entity-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>📐 Entity-Relationship Diagram</h1>
+            <p>Database Schema & Relationships</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="submit-feedback.html">Submit Feedback</a></li>
+            <li><a href="admin-login.html">Admin Login</a></li>
+            <li><a href="er-diagram.html">ER Diagram</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="card">
+            <h2>🗄️ Database Schema Overview</h2>
+            <p>The Student Feedback Sentiment Analyzer uses a normalized relational database design with the following entities and relationships:</p>
+            
+            <div class="er-diagram">
+                <div class="diagram-container">
+                    <!-- First Row: Student and Course -->
+                    <div class="entity-row">
+                        <div class="entity">
+                            <div class="entity-header">STUDENT</div>
+                            <div class="attribute"><span class="pk">🔑 student_id</span> (PK, INT, AUTO_INCREMENT)</div>
+                            <div class="attribute">name (VARCHAR(100), NOT NULL)</div>
+                            <div class="attribute">email (VARCHAR(100), UNIQUE, NOT NULL)</div>
+                            <div class="attribute">student_code (VARCHAR(20), UNIQUE, NOT NULL)</div>
+                            <div class="attribute">created_at (TIMESTAMP)</div>
+                        </div>
+                        
+                        <div class="entity">
+                            <div class="entity-header">COURSE</div>
+                            <div class="attribute"><span class="pk">🔑 course_id</span> (PK, INT, AUTO_INCREMENT)</div>
+                            <div class="attribute">course_code (VARCHAR(20), UNIQUE, NOT NULL)</div>
+                            <div class="attribute">course_name (VARCHAR(100), NOT NULL)</div>
+                            <div class="attribute">instructor_name (VARCHAR(100), NOT NULL)</div>
+                            <div class="attribute">semester (VARCHAR(20), NOT NULL)</div>
+                            <div class="attribute">created_at (TIMESTAMP)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Relationship Arrow -->
+                    <div class="relationship">
+                        ⬇️ One-to-Many Relationships ⬇️
+                    </div>
+                    
+                    <!-- Second Row: Feedback -->
+                    <div class="entity-row">
+                        <div class="entity">
+                            <div class="entity-header">FEEDBACK</div>
+                            <div class="attribute"><span class="pk">🔑 feedback_id</span> (PK, INT, AUTO_INCREMENT)</div>
+                            <div class="attribute">feedback_code (VARCHAR(50), UNIQUE, NOT NULL)</div>
+                            <div class="attribute"><span class="fk">🔗 student_id</span> (FK → Student, NOT NULL)</div>
+                            <div class="attribute"><span class="fk">🔗 course_id</span> (FK → Course, NOT NULL)</div>
+                            <div class="attribute">comment (TEXT, NOT NULL)</div>
+                            <div class="attribute">timestamp (TIMESTAMP)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Relationship Arrow -->
+                    <div class="relationship">
+                        ⬇️ One-to-One Relationship (Automatic via Trigger) ⬇️
+                    </div>
+                    
+                    <!-- Third Row: Sentiment -->
+                    <div class="entity-row">
+                        <div class="entity">
+                            <div class="entity-header">SENTIMENT</div>
+                            <div class="attribute"><span class="pk">🔑 sentiment_id</span> (PK, INT, AUTO_INCREMENT)</div>
+                            <div class="attribute"><span class="fk">🔗 feedback_id</span> (FK → Feedback, UNIQUE, NOT NULL)</div>
+                            <div class="attribute">label (ENUM: 'Positive', 'Negative', 'Neutral')</div>
+                            <div class="attribute">confidence_score (DECIMAL(5,2))</div>
+                            <div class="attribute">timestamp (TIMESTAMP)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🔗 Relationships Explained</h2>
+            
+            <div style="margin-top: 1rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">1. Student → Feedback (1:N)</h3>
+                <p>One student can submit multiple feedback entries for different courses.</p>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>Cardinality: One-to-Many</li>
+                    <li>Foreign Key: <code>Feedback.student_id</code> references <code>Student.student_id</code></li>
+                    <li>Constraint: CASCADE DELETE (deleting a student removes their feedback)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">2. Course → Feedback (1:N)</h3>
+                <p>One course can have multiple feedback entries from different students.</p>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>Cardinality: One-to-Many</li>
+                    <li>Foreign Key: <code>Feedback.course_id</code> references <code>Course.course_id</code></li>
+                    <li>Constraint: CASCADE DELETE (deleting a course removes its feedback)</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">3. Feedback → Sentiment (1:1)</h3>
+                <p>Each feedback has exactly one sentiment analysis result.</p>
+                <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>Cardinality: One-to-One</li>
+                    <li>Foreign Key: <code>Sentiment.feedback_id</code> references <code>Feedback.feedback_id</code> (UNIQUE)</li>
+                    <li>Constraint: CASCADE DELETE (deleting feedback removes sentiment)</li>
+                    <li><strong>Automatic Creation:</strong> SQL trigger creates sentiment when feedback is inserted</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ SQL Triggers & Functions</h2>
+            
+            <div class="alert alert-info">
+                <h3 style="margin-bottom: 0.5rem;">Automated Sentiment Analysis Trigger</h3>
+                <p><strong>Trigger Name:</strong> <code>after_feedback_insert</code></p>
+                <p><strong>Event:</strong> AFTER INSERT on Feedback table</p>
+                <p><strong>Action:</strong></p>
+                <ol style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>Calls <code>analyze_sentiment(comment)</code> SQL function</li>
+                    <li>Calls <code>calculate_confidence(comment)</code> SQL function</li>
+                    <li>Automatically inserts record into Sentiment table</li>
+                </ol>
+            </div>
+            
+            <div class="alert alert-info" style="margin-top: 1rem;">
+                <h3 style="margin-bottom: 0.5rem;">Sentiment Re-analysis Trigger</h3>
+                <p><strong>Trigger Name:</strong> <code>after_feedback_update</code></p>
+                <p><strong>Event:</strong> AFTER UPDATE on Feedback table</p>
+                <p><strong>Action:</strong></p>
+                <ol style="margin-left: 2rem; margin-top: 0.5rem;">
+                    <li>Detects when comment is modified</li>
+                    <li>Re-analyzes sentiment using SQL functions</li>
+                    <li>Updates corresponding Sentiment record</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 SQL Views</h2>
+            <p>Pre-defined views for common queries:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                    <strong>sentiment_by_course</strong>
+                    <p style="font-size: 0.875rem; margin-top: 0.5rem;">Groups sentiments by course with counts</p>
+                </div>
+                
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                    <strong>sentiment_summary</strong>
+                    <p style="font-size: 0.875rem; margin-top: 0.5rem;">Overall sentiment distribution with percentages</p>
+                </div>
+                
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                    <strong>feedback_with_sentiment</strong>
+                    <p style="font-size: 0.875rem; margin-top: 0.5rem;">Complete feedback details with JOINs</p>
+                </div>
+                
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                    <strong>course_analytics</strong>
+                    <p style="font-size: 0.875rem; margin-top: 0.5rem;">Aggregated course performance metrics</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Database Normalization</h2>
+            <p>This database follows <strong>Third Normal Form (3NF)</strong>:</p>
+            
+            <ul style="margin-left: 2rem; margin-top: 1rem; line-height: 2;">
+                <li>✅ <strong>1NF:</strong> All attributes are atomic (no repeating groups)</li>
+                <li>✅ <strong>2NF:</strong> No partial dependencies (all non-key attributes depend on entire primary key)</li>
+                <li>✅ <strong>3NF:</strong> No transitive dependencies (non-key attributes don't depend on other non-key attributes)</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p><strong>Student Feedback Sentiment Analyzer</strong></p>
+        <p>Relational Database Design | Entity-Relationship Model</p>
+    </footer>
+</body>
+</html>

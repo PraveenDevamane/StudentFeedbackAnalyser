@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Feedback - Student Feedback Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>📝 Submit Course Feedback</h1>
+            <p>Share your thoughts - Sentiment analyzed automatically using SQL!</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="submit-feedback.html">Submit Feedback</a></li>
+            <li><a href="admin-login.html">Admin Login</a></li>
+            <li><a href="er-diagram.html">ER Diagram</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div id="alertContainer"></div>
+
+        <div class="card">
+            <h2>Feedback Form</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                Submit your feedback and watch SQL triggers automatically analyze sentiment in real-time!
+            </p>
+
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="studentSelect">Select Student *</label>
+                    <select id="studentSelect" required>
+                        <option value="">-- Choose a student --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="courseSelect">Select Course *</label>
+                    <select id="courseSelect" required>
+                        <option value="">-- Choose a course --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comment">Your Feedback *</label>
+                    <textarea id="comment" required placeholder="Share your thoughts about the course..."></textarea>
+                    <p style="font-size: 0.875rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                        💡 Tip: Use words like "excellent", "good", "helpful" for positive sentiment or "boring", "confusing", "difficult" for negative sentiment
+                    </p>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('feedbackForm').reset()">Clear Form</button>
+            </form>
+        </div>
+
+        <div id="resultCard" style="display: none;" class="card">
+            <h2>✅ Feedback Submitted Successfully!</h2>
+            <div id="resultContent"></div>
+            <div id="sqlQueryDisplay" class="sql-query-display" style="margin-top: 1rem;">
+                <strong>SQL Queries Executed:</strong>
+                <pre id="sqlQueries"></pre>
+            </div>
+            <button class="btn btn-primary" onclick="location.reload()" style="margin-top: 1rem;">Submit Another Feedback</button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p><strong>Student Feedback Sentiment Analyzer</strong></p>
+        <p>Powered by MySQL Triggers and Stored Functions</p>
+    </footer>
+
+    <script src="js/submit-feedback.js"></script>
+</body>
+</html>

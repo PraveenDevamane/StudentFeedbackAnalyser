@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>📊 Analytics Dashboard</h1>
+            <p>SQL-Powered Data Analytics & Visualizations</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <ul class="nav-links">
+            <li><a href="admin-dashboard.html">Dashboard</a></li>
+            <li><a href="admin-feedback.html">Manage Feedback</a></li>
+            <li><a href="admin-analytics.html">Analytics</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div class="card">
+            <h2>📈 Overall Sentiment Distribution</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                SQL Query: <code>SELECT label, COUNT(*) FROM Sentiment GROUP BY label</code>
+            </p>
+            <div style="max-width: 600px; margin: 0 auto;">
+                <canvas id="sentimentPieChart"></canvas>
+            </div>
+            <div id="sentimentQuery" class="sql-query-display" style="margin-top: 1rem;">
+                <!-- Query will be displayed here -->
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📊 Sentiment by Course</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                SQL Query with JOINs and GROUP BY
+            </p>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <canvas id="courseSentimentChart"></canvas>
+            </div>
+            <div id="courseQuery" class="sql-query-display" style="margin-top: 1rem;">
+                <!-- Query will be displayed here -->
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Course Performance Analytics</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                Aggregated metrics using SQL CASE statements
+            </p>
+            <div id="courseAnalyticsTable">
+                <div style="text-align: center; padding: 2rem;">
+                    <div class="loading"></div>
+                    <p>Loading analytics...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📅 Feedback Trend Over Time</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                SQL Query with DATE functions and temporal aggregation
+            </p>
+            <div style="max-width: 900px; margin: 0 auto;">
+                <canvas id="trendChart"></canvas>
+            </div>
+            <div id="trendQuery" class="sql-query-display" style="margin-top: 1rem;">
+                <!-- Query will be displayed here -->
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🏆 Top Rated Courses</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                SQL Query with HAVING clause and ORDER BY
+            </p>
+            <div id="topCoursesTable">
+                <div style="text-align: center; padding: 2rem;">
+                    <div class="loading"></div>
+                    <p>Loading data...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p><strong>Student Feedback Sentiment Analyzer</strong></p>
+        <p>All analytics powered by SQL aggregate queries</p>
+    </footer>
+
+    <script src="js/admin-analytics.js"></script>
+</body>
+</html>

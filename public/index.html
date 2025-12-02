@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Feedback Sentiment Analyzer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>🎓 Student Feedback Sentiment Analyzer</h1>
+            <p>SQL-Based Database Systems Project | Automated Sentiment Analysis using SQL Triggers</p>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="submit-feedback.html">Submit Feedback</a></li>
+            <li><a href="admin-login.html">Admin Login</a></li>
+            <li><a href="er-diagram.html">ER Diagram</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section class="card">
+            <h2>📋 About This Project</h2>
+            <p>Welcome to the <strong>Student Feedback Sentiment Analyzer</strong> - a comprehensive database systems mini-project demonstrating the power of SQL for real-world applications.</p>
+            
+            <div style="margin-top: 1.5rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🎯 Key Features</h3>
+                <ul style="margin-left: 2rem; line-height: 2;">
+                    <li><strong>100% SQL-Based:</strong> All database operations use pure SQL queries (No ORM, No MongoDB)</li>
+                    <li><strong>Automated Sentiment Analysis:</strong> SQL triggers automatically classify feedback as Positive, Negative, or Neutral</li>
+                    <li><strong>Real-time CRUD Operations:</strong> Create, Read, Update, Delete operations demonstrated</li>
+                    <li><strong>Advanced Analytics:</strong> SQL aggregate queries power comprehensive dashboards</li>
+                    <li><strong>Relational Database Design:</strong> Proper foreign keys, constraints, and relationships</li>
+                </ul>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">🗄️ Database Tables</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>👨‍🎓</h3>
+                        <p><strong>Student</strong></p>
+                        <p style="font-size: 0.75rem;">student_id, name, email, student_code</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>📚</h3>
+                        <p><strong>Course</strong></p>
+                        <p style="font-size: 0.75rem;">course_id, course_code, course_name, instructor</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>💬</h3>
+                        <p><strong>Feedback</strong></p>
+                        <p style="font-size: 0.75rem;">feedback_id, student_id, course_id, comment</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>😊</h3>
+                        <p><strong>Sentiment</strong></p>
+                        <p style="font-size: 0.75rem;">sentiment_id, feedback_id, label, confidence</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 1rem;">⚙️ How Sentiment Analysis Works (SQL Only)</h3>
+                <div class="alert alert-info">
+                    <p><strong>Keyword-Based SQL Function:</strong></p>
+                    <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                        <li><strong>Positive:</strong> excellent, good, great, clear, helpful, loved, amazing, perfect, best, awesome</li>
+                        <li><strong>Negative:</strong> boring, confusing, too fast, difficult, bad, poor, terrible, unclear</li>
+                        <li><strong>Neutral:</strong> Comments without dominant keywords</li>
+                    </ul>
+                    <p style="margin-top: 1rem;"><em>A SQL trigger automatically runs after each feedback insertion/update to calculate sentiment!</em></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🚀 Quick Start</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">📝</div>
+                    <h3>Step 1</h3>
+                    <p>Submit your course feedback</p>
+                    <a href="submit-feedback.html" class="btn btn-primary" style="margin-top: 1rem;">Submit Feedback</a>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">🔐</div>
+                    <h3>Step 2</h3>
+                    <p>Login as admin to manage data</p>
+                    <a href="admin-login.html" class="btn btn-primary" style="margin-top: 1rem;">Admin Login</a>
+                </div>
+                <div style="text-align: center; padding: 1rem;">
+                    <div style="font-size: 3rem; margin-bottom: 0.5rem;">📊</div>
+                    <h3>Step 3</h3>
+                    <p>View analytics and insights</p>
+                    <a href="admin-analytics.html" class="btn btn-primary" style="margin-top: 1rem;">View Analytics</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🔑 Admin Credentials</h2>
+            <div class="alert alert-info">
+                <p><strong>Username:</strong> admin</p>
+                <p><strong>Password:</strong> admin123</p>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem;"><em>Use these credentials to access the admin dashboard and CRUD operations</em></p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>📐 Database Schema (ER Model)</h2>
+            <p>Our database follows a normalized relational design with proper foreign key relationships:</p>
+            <ul style="margin: 1rem 0 1rem 2rem; line-height: 2;">
+                <li><strong>Student</strong> ─ 1:N ─ <strong>Feedback</strong></li>
+                <li><strong>Course</strong> ─ 1:N ─ <strong>Feedback</strong></li>
+                <li><strong>Feedback</strong> ─ 1:1 ─ <strong>Sentiment</strong></li>
+            </ul>
+            <a href="er-diagram.html" class="btn btn-secondary">View ER Diagram</a>
+        </section>
+
+        <section class="card">
+            <h2>💻 Technology Stack</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                    <strong>Database:</strong>
+                    <p>MySQL with raw SQL queries</p>
+                </div>
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                    <strong>Backend:</strong>
+                    <p>Node.js + Express.js</p>
+                </div>
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                    <strong>Frontend:</strong>
+                    <p>HTML, CSS, JavaScript</p>
+                </div>
+                <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px;">
+                    <strong>SQL Features:</strong>
+                    <p>Triggers, Functions, Views</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p><strong>Student Feedback Sentiment Analyzer</strong></p>
+        <p>Database Systems Mini-Project | 100% SQL-Based Implementation</p>
+        <p>© 2024 | Built with MySQL, Express.js, and JavaScript</p>
+    </footer>
+</body>
+</html>
